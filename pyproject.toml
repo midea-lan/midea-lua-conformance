@@ -36,8 +36,21 @@ version = "0.13.6" # renovate: depName=uv datasource=pypi
 include = ["midea_lua_conformance*"]
 
 [tool.pytest.ini_options]
-addopts = "-v -Wdefault"
+addopts = "-v -Wdefault --cov=midea_lua_conformance --cov-report=term-missing"
 testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["midea_lua_conformance"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "@overload",
+    "if TYPE_CHECKING",
+    "raise NotImplementedError",
+    'if __name__ == "__main__":',
+]
 
 [tool.mypy]
 files = ["midea_lua_conformance", "tests"]

@@ -82,5 +82,13 @@ jobs:
         run: python -m build
         shell: bash
       - name: Test with pytest
-        run: python -m pytest --rootdir . ./tests/
+        run: |
+          python -m pytest --rootdir . --cov=midea_lua_conformance --cov-report html --cov-report xml --junitxml=reports/junit/junit.xml ./tests/
+          mv htmlcov reports/coverage
         shell: bash
+      - name: Upload coverage artifact
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: coverage.xml
