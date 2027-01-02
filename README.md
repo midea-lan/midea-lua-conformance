@@ -176,6 +176,10 @@ finding disappears is listed under "Resolved since the last review".
 
 ## 8. How to run the complete verification suite
 
+Set up the environment with `scripts/setup.sh` (`scripts/setup.ps1` on Windows): it
+creates `.venv`, installs the git hooks and initializes the `lua` submodule. The
+devcontainer runs it on creation.
+
 ```bash
 # all conformance tests (unit tests for the framework + real comparisons)
 git submodule update --init lua
@@ -231,3 +235,4 @@ stale on every unrelated `main` change). Instead:
 - `tests/conformance_<device>_test.py` — per-device golden vectors (the regression gate).
 - `tests/fixtures/` — synthetic Lua for the extractor unit tests (no proprietary data).
 - `lua/` — the [midea-lua-lib](https://github.com/midea-lan/midea-lua-lib) submodule.
+- `scripts/` — `setup.sh` / `setup.ps1` for the development environment.
